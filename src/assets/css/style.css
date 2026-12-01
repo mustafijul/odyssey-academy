@@ -372,7 +372,7 @@ html.is-loading .progress { transform: scaleX(.7); transition: transform 2s var(
 @media (max-width: 640px) {
   .g2, .g3, .g4, .steps, .form .row, .prospectus { grid-template-columns: 1fr; }
   .footer .cols { grid-template-columns: 1fr; }
-  .topbar .hide-sm { display: none; }
+  .topbar .group .hide-sm { display: none; }
   .tab-panel { padding: 28px; }
   .card { padding: 26px; }
   .stats { gap: 28px; }
