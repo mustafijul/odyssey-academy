@@ -97,6 +97,7 @@ const footer = `
     </div>
     <div class="bottom">
       <span>© <span data-year>2026</span> Odyssey Academy. All rights reserved.</span>
+      <span class="credit">Developed by <b>Mustafijul Islam Tamim</b></span>
       <div class="socials">
         <a href="https://www.facebook.com/odysseyacademy.info" aria-label="Facebook" target="_blank" rel="noopener">${ICONS.facebook}</a>
         <a href="https://www.instagram.com/odysseyacademybd" aria-label="Instagram" target="_blank" rel="noopener">${ICONS.instagram}</a>

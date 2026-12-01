@@ -325,6 +325,7 @@ p { margin: 0; }
 .footer .brand b { color: #fff; } .footer .brand small { color: #8FB4D6; }
 .footer .about { font-size: 15px; margin-top: 16px; max-width: 300px; }
 .footer .bottom { margin-top: 56px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.12); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; font-size: 14px; }
+.footer .credit b { color: #fff; font-weight: 600; }
 .socials { display: flex; gap: 10px; }
 .socials a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.08); }
 .socials a:hover { background: var(--blue-600); transform: translateY(-3px); }
