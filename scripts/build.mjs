@@ -2,12 +2,14 @@
 // and writes the result to /site. No dependencies — run with `node scripts/build.mjs`.
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, cpSync, rmSync } from 'node:fs';
 import { join, dirname } from 'node:path';
+import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src');
 const out = join(root, 'site');
 const SITE = 'https://odysseyacademybd.com';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Amiri&family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap';
 
 const NAV = [
   ['/', 'Home'],
@@ -103,8 +105,30 @@ const footer = `
     </div>
   </div>
 </footer>
-<a class="wa-float" href="https://wa.me/8801911401168" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${ICONS.whatsapp.replace('<svg', '<svg width="22" height="22"')}<span>Chat with us</span></a>
-<button class="to-top" aria-label="Back to top">${ICONS.up.replace('<svg', '<svg width="22" height="22"')}</button>`;
+<button class="to-top" aria-label="Back to top">${ICONS.up}</button>
+<a class="wa-float" href="https://wa.me/8801911401168" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">${ICONS.whatsapp}<span class="tip">Chat with us</span></a>`;
+
+// ---- Gallery (photos live in src/assets/img/gallery, 206px + 412px WebP) ----
+export const GALLERY = [
+  { file: 'science-project', cat: 'projects', caption: 'Science project: Save our environment', alt: 'Students presenting their “Save our environment” science model' },
+  { file: 'class-celebration', cat: 'classroom', caption: 'Class celebration', alt: 'Young students wearing paper crowns at a class celebration' },
+  { file: 'classroom', cat: 'classroom', caption: 'In the classroom', alt: 'Teacher with young students in a classroom' },
+  { file: 'award-1', cat: 'awards', caption: 'Award ceremony', alt: 'Student receiving a certificate from teachers' },
+  { file: 'award-2', cat: 'awards', caption: 'Award ceremony', alt: 'Student receiving a certificate' },
+  { file: 'award-3', cat: 'awards', caption: 'Award ceremony', alt: 'Student receiving a certificate with teachers' },
+  { file: 'award-4', cat: 'awards', caption: 'Award ceremony', alt: 'Student holding a certificate with a guardian and teacher' },
+  { file: 'award-5', cat: 'awards', caption: 'Award ceremony', alt: 'Student holding a certificate with a guardian and teacher' },
+  { file: 'award-6', cat: 'awards', caption: 'Award ceremony', alt: 'Student holding a certificate with a guardian and teacher' },
+];
+const pic = (g, { cls = '', eager = false, sizes = '(max-width: 640px) 50vw, 240px' } = {}) =>
+  `<img${cls ? ` class="${cls}"` : ''} src="/assets/img/gallery/${g.file}-412.webp" srcset="/assets/img/gallery/${g.file}-206.webp 206w, /assets/img/gallery/${g.file}-412.webp 412w" sizes="${sizes}" width="412" height="412" alt="${g.alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+const tile = (g) => `<a href="/assets/img/gallery/${g.file}-412.webp" data-lightbox data-cat="${g.cat}" data-caption="${g.caption}">${pic(g)}</a>`;
+const galleryAll = () => `<div class="gallery" data-gallery>${GALLERY.map(tile).join('')}</div>`;
+const galleryHome = () => `<div class="gallery">${GALLERY.slice(0, 5).map(tile).join('')}<a class="more" href="/life#gallery">View full gallery →</a></div>`;
+const heroPic = (file, cls) => pic(GALLERY.find((g) => g.file === file), { cls, eager: true, sizes: '300px' });
+
+// ---- cache-busting: /assets/x.css?v=<hash> so assets can be cached for a year ----
+const ver = (f) => createHash('md5').update(readFileSync(join(src, 'assets', f))).digest('hex').slice(0, 8);
 
 const layout = ({ title, desc, path, body }) => `<!doctype html>
 <html lang="en">
@@ -118,15 +142,17 @@ const layout = ({ title, desc, path, body }) => `<!doctype html>
 <meta property="og:site_name" content="Odyssey Academy">
 <meta property="og:title" content="${title}">
 <meta property="og:description" content="${desc}">
-<meta property="og:image" content="https://odysseyacademybd.com/wp-content/uploads/2022/12/nursery-class.jpeg">
+<meta property="og:image" content="${SITE}/assets/img/og.jpg">
 <meta name="theme-color" content="#1F6FB5">
 <link rel="icon" href="https://odysseyacademybd.com/wp-content/uploads/2026/08/cropped-Logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri&family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="preload" as="style" href="${FONTS}">
+<link rel="stylesheet" href="${FONTS}" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="${FONTS}"></noscript>
+<link rel="stylesheet" href="/assets/css/style.css?v=${ver('css/style.css')}">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=${ver('js/main.js')}" defer></script>
 </head>
 <body>
 ${header(path)}
@@ -149,7 +175,10 @@ for (const file of pages) {
   const raw = readFileSync(join(src, 'pages', file), 'utf8');
   const m = raw.match(/^<!--([\s\S]*?)-->/);
   const meta = Object.fromEntries((m ? m[1] : '').split('|').map((p) => p.split(':').map((s) => s.trim())).filter((p) => p[0]).map(([k, ...v]) => [k, v.join(':')]));
-  const body = raw.replace(/^<!--[\s\S]*?-->\s*/, '').replace(/\{\{icon:(\w+)\}\}/g, (_, n) => ICONS[n] || '');
+  const body = raw.replace(/^<!--[\s\S]*?-->\s*/, '').replace(/\{\{icon:(\w+)\}\}/g, (_, n) => ICONS[n] || '')
+    .replace(/\{\{gallery:all\}\}/g, galleryAll)
+    .replace(/\{\{gallery:home\}\}/g, galleryHome)
+    .replace(/\{\{hero:([\w-]+):([\w-]*)\}\}/g, (_, f, c) => heroPic(f, c));
   const html = layout({ title: meta.title, desc: meta.desc, path: meta.path, body });
   writeFileSync(join(out, file), html);
   if (file !== '404.html') urls.push(meta.path);

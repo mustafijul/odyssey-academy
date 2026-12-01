@@ -53,12 +53,13 @@
       <h2 class="h2" data-split>Our campus photo gallery</h2>
       <p class="lead" data-reveal>Tap any photo to enlarge it.</p>
     </div>
-    <div class="gallery" data-reveal="zoom">
-      <a href="https://odysseyacademybd.com/wp-content/uploads/2022/12/nursey-activity.jpg" data-lightbox data-caption="Nursery activity"><img src="https://odysseyacademybd.com/wp-content/uploads/2022/12/nursey-activity.jpg" alt="Nursery students during a hands-on activity" loading="lazy"></a>
-      <a href="https://odysseyacademybd.com/wp-content/uploads/2022/12/play.jpeg" data-lightbox data-caption="Play group"><img src="https://odysseyacademybd.com/wp-content/uploads/2022/12/play.jpeg" alt="Play group children learning" loading="lazy"></a>
-      <a href="https://odysseyacademybd.com/wp-content/uploads/2022/12/nursery-class.jpeg" data-lightbox data-caption="Nursery class"><img src="https://odysseyacademybd.com/wp-content/uploads/2022/12/nursery-class.jpeg" alt="Nursery class in session" loading="lazy"></a>
-      <a href="https://odysseyacademybd.com/wp-content/uploads/2022/11/y-3.jpeg" data-lightbox data-caption="In the classroom"><img src="https://odysseyacademybd.com/wp-content/uploads/2022/11/y-3.jpeg" alt="Students working together in class" loading="lazy"></a>
+    <div class="filters" role="group" aria-label="Filter photos" data-reveal>
+      <button class="tab" data-filter="all" aria-pressed="true">All</button>
+      <button class="tab" data-filter="awards" aria-pressed="false">Awards</button>
+      <button class="tab" data-filter="classroom" aria-pressed="false">Classroom</button>
+      <button class="tab" data-filter="projects" aria-pressed="false">Projects</button>
     </div>
+    <div data-reveal="zoom">{{gallery:all}}</div>
   </div>
 </section>
 
