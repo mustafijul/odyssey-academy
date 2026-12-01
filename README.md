@@ -1,5 +1,7 @@
 # Odyssey Academy — website
 
+🌐 **Live:** https://odysseyacademybd.vercel.app
+
 The new website for **Odyssey Academy**, an English-medium Islamic school in Shibganj, Sylhet.
 Light-blue theme, Islamic geometric pattern background, smooth motion, and a separate route for every menu item.
 
@@ -44,7 +46,7 @@ npm run dev        # builds and serves locally
 Edit the header, footer and navigation in `scripts/build.mjs`; edit page content in `src/pages/*.html`.
 
 ## Deploy
-Connected to Vercel — every push to `main` deploys automatically.
+Live at **https://odysseyacademybd.vercel.app** — connected to Vercel, every push to `main` deploys automatically.
 
 ## To do
 - Photos are currently loaded from the old site (`odysseyacademybd.com/wp-content/uploads/...`). Before pointing the domain at Vercel, download them into `src/assets/img/` and update the paths, or they will break when WordPress is switched off.
