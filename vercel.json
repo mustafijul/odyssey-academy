@@ -1,0 +1,61 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/build.mjs",
+  "outputDirectory": "site",
+  "framework": null,
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/team-2",
+      "destination": "/team",
+      "permanent": true
+    },
+    {
+      "source": "/admissions-enquiry",
+      "destination": "/admissions#enquiry",
+      "permanent": true
+    },
+    {
+      "source": "/our-prospectus",
+      "destination": "/admissions#prospectus",
+      "permanent": true
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/photo-gallery",
+      "destination": "/life#gallery",
+      "permanent": true
+    },
+    {
+      "source": "/news-and-notice",
+      "destination": "/life#notices",
+      "permanent": true
+    },
+    {
+      "source": "/category/:slug*",
+      "destination": "/life",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    }
+  ]
+}
