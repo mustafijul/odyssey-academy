@@ -420,8 +420,9 @@ html.is-loading .progress { transform: scaleX(.7); transition: transform 2s var(
   .hero .lead { font-size: 17px; }
   .badge { font-size: 13px; }
   .actions .btn { flex: 1 1 100%; justify-content: center; }
-  .stats { gap: 22px 32px; margin-top: 40px; }
+  .stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 40px; }
   .stat b { font-size: 32px; }
+  .stat span { display: block; font-size: 13px; line-height: 1.35; margin-top: 4px; }
   .hero-art { height: 360px; }
   .hero-art .spin { width: 300px; height: 300px; right: -60px; top: 20px; }
   .arch-1 { height: 310px; width: 58%; border-width: 5px; }
